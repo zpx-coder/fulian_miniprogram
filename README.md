@@ -1,93 +1,132 @@
-# fulian_miniprogram
+# 巾帼共富工坊数字化应用（一期）
 
+轻量化来料加工供需对接平台，包含微信小程序（商户/加工者双身份）、PC 管理后台和后端服务。
 
+> **需求基准**：`巾帼共富工坊数字化应用_PRD_V1.6.docx`。demo、技术方案与实现均不得自行补全 PRD 未确认的业务规则。
 
-## Getting started
+## 当前状态
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- ✅ 需求：PRD V1.6 已确认（含 B1～B5 规则）
+- ✅ 设计稿：`巾帼共富工坊_演示Demo.html`（单文件，浏览器打开；视觉与交互基准）
+- ✅ 设计标准：[docs/设计标准.md](docs/设计标准.md)
+- ✅ 技术方案：[docs/技术方案.md](docs/技术方案.md)
+- ✅ 工程骨架：原生小程序、Vue 3 后台、NestJS 服务
+- ✅ 开发配置：依赖、TypeScript、lint、格式化、Vitest 基础测试
+- ⏳ 业务功能：小程序页面、后台页面、后端模块、数据库迁移、OSS/订阅消息尚未实现
+- ⏳ 外部依赖：Chinagoods 链接与微信订阅消息模板（PRD Q4）待提供
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 技术栈
 
-## Add your files
+| 层 | 技术 |
+| --- | --- |
+| 微信小程序 | 原生小程序（JavaScript/ES6） |
+| PC 管理后台 | Vue 3 + Vite + TypeScript + Element Plus + ECharts |
+| 后端 | Node.js 24 LTS + NestJS + TypeScript |
+| 数据库 | MySQL 5.6（InnoDB，utf8mb4） |
+| 查询/迁移 | Knex + mysql2 |
+| 文件存储 | 阿里云 OSS 私有 Bucket |
+| 测试 | Vitest + Supertest（后端）、Vitest + Vue Test Utils（后台） |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## 目录结构
 
+```text
+Fulian_miniprogram/
+├── miniprogram/                 # 原生微信小程序
+│   ├── app.js / app.json / app.wxss
+│   ├── pages/login/             # 当前登录页骨架
+│   ├── pages/merchant/          # 商户端页面（待实现）
+│   ├── pages/processor/         # 加工者端页面（待实现）
+│   ├── components/ services/ utils/ config/
+│   └── config/env.example.js    # 复制为 env.js（不提交）
+├── admin/                       # Vue 3 管理后台
+│   ├── src/router/ stores/ api/ views/ components/ styles/
+│   └── .env.example             # 复制为 .env.local（不提交）
+├── server/                      # NestJS 后端
+│   ├── src/modules/ common/ config/
+│   ├── migrations/ test/
+│   └── .env.example             # 复制为 .env（不提交）
+├── docs/
+│   ├── README.md                # 文档索引
+│   ├── 设计标准.md              # 设计令牌、组件、页面模板与验收清单
+│   └── 技术方案.md
+├── project.config.json          # 微信开发者工具配置（miniprogramRoot=miniprogram/）
+├── 巾帼共富工坊_演示Demo.html
+├── 巾帼共富工坊数字化应用_PRD_V1.6.docx
+└── README.md
 ```
-cd existing_repo
-git remote add origin http://192.168.10.112/malin/fulian_miniprogram.git
-git branch -M main
-git push -uf origin main
+
+## 快速开始
+
+### 环境要求
+
+- Node.js 24 LTS（见 `.nvmrc`）、npm 11+
+- 微信开发者工具
+- MySQL 5.6（可用阿里云 RDS）
+- 阿里云 OSS（后端签名访问）
+
+### 微信小程序
+
+用微信开发者工具打开**项目根目录**（不是 `miniprogram/`），工具会按 `project.config.json` 的 `miniprogramRoot` 加载小程序。
+
+当前只有登录页骨架，业务页面将在后续步骤实现。
+
+### PC 管理后台
+
+```bash
+cd admin
+npm install
+npm run dev
 ```
 
-## Integrate with your tools
+### 后端服务
 
-- [ ] [Set up project integrations](http://192.168.10.112/malin/fulian_miniprogram/-/settings/integrations)
+```bash
+cd server
+npm install
+cp .env.example .env   # 按环境填写；不要提交 .env
+npm run start:dev
+```
 
-## Collaborate with your team
+当前骨架可通过 `GET http://127.0.0.1:3000/` 访问；数据库、OSS、业务模块尚未接入。
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+### 设计稿（Demo）
 
-## Test and Deploy
+Demo 是项目设计稿，定义视觉与交互基准，不是需求来源。直接用浏览器打开 `巾帼共富工坊_演示Demo.html`，或用 VSCode Live Preview；新增页面须遵循 [docs/设计标准.md](docs/设计标准.md)。
 
-Use the built-in continuous integration in GitLab.
+## 验证命令
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+| 工程 | 快速检查 | 完整检查 |
+| --- | --- | --- |
+| admin | `npm run typecheck && npm run lint && npm run test` | 快速检查 + `npm run build` |
+| server | `npm run typecheck && npm run lint && npm run test` | 快速检查 + `npm run test:e2e && npm run build` |
+| miniprogram | 微信开发者工具编译 + 手工验证 | 同左；当前无自动化测试 |
 
-***
+格式化：`npm run format:check` / `npm run format`。
 
-# Editing this README
+## 环境变量
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- `server/.env.example` → `server/.env`
+- `admin/.env.example` → `admin/.env.local`
+- `miniprogram/config/env.example.js` → `miniprogram/config/env.js`
 
-## Suggestions for a good README
+真实 `.env`、`.env.local`、`env.js` 已被 `.gitignore` 忽略。示例文件只含占位符，禁止写入真实密钥。
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 关键约束
 
-## Name
-Choose a self-explaining name for your project.
+- 需求以 PRD V1.6 为准；Demo 是设计稿（视觉/交互基准），不是需求来源；新增页面遵循 `docs/设计标准.md`。
+- MySQL 5.6 已 EOL：不使用 JSON 类型、CHECK、CTE、窗口函数、生成列；日志 JSON 存 `LONGTEXT`；同一时间仅一条有效记录使用“可空标记列 + 唯一索引”。
+- 一期不引入 Redis、消息队列、微服务。
+- 一期仅 1 个后台管理员账号，不建角色表；首次登录强制修改密码。
+- 文件存阿里云 OSS 私有 Bucket，后端签名访问；小程序不直接暴露 OSS。
+- Q4（Chinagoods 链接、订阅消息模板）未关闭前使用配置占位，不编造地址或模板 ID。
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 文档
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| 主题 | 文档 | 何时阅读 |
+| --- | --- | --- |
+| 需求基准 | [PRD V1.6](巾帼共富工坊数字化应用_PRD_V1.6.docx) | 修改业务规则、字段、状态机、验收标准前 |
+| 设计标准 | [docs/设计标准.md](docs/设计标准.md) | 新增/修改页面前 |
+| 技术方案 | [docs/技术方案.md](docs/技术方案.md) | 架构、数据模型、接口、部署、MySQL 5.6 适配 |
+| 文档索引 | [docs/README.md](docs/README.md) | 查找项目文档 |
+| 设计稿 | [巾帼共富工坊_演示Demo.html](巾帼共富工坊_演示Demo.html) | 查看视觉与交互基准 |
+| 初始化流程 | [项目初始化流程](项目初始化流程) | 项目阶段推进 |

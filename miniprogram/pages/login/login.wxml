@@ -1,0 +1,8 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-logo">巾</view>
+    <view class="brand-name">巾帼共富工坊</view>
+    <view class="brand-desc">来料加工供需对接平台</view>
+  </view>
+  <button class="login-button" bindtap="onLogin">微信一键登录</button>
+</view>

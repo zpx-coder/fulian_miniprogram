@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/login/login"
+  ],
+  "window": {
+    "navigationBarTitleText": "巾帼共富工坊",
+    "navigationBarBackgroundColor": "#A6314A",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FAF8F6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
