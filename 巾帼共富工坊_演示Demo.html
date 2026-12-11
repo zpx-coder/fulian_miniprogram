@@ -450,19 +450,6 @@ table.tb .num{font-variant-numeric:tabular-nums}
 .modal-f{padding:12px 20px 16px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--line-2)}
 .modal-f .btn{height:36px;padding:0 18px}
 
-/* subscribe banner */
-.sub-banner{
-  position:absolute;left:8px;right:8px;bottom:80px;background:rgba(250,250,250,.97);border-radius:14px;padding:11px 13px;
-  box-shadow:0 12px 30px rgba(0,0,0,.18);z-index:120;display:flex;gap:10px;align-items:flex-start;
-  transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.9,.3,1);border:1px solid rgba(0,0,0,.06)
-}
-.sub-banner.show{transform:none}
-.sub-banner .si{width:30px;height:30px;border-radius:7px;background:#07C160;display:grid;place-items:center;color:#fff;flex:none}
-.sub-banner .tt{font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:6px}
-.sub-banner .tt span{font-size:10.5px;color:#9AA1AB;font-weight:400}
-.sub-banner .dd{font-size:12px;color:#5B636F;line-height:1.6;margin-top:3px}
-.sub-banner .cl{color:#B0B6BE;font-size:11px;flex:none;margin-left:auto}
-
 /* login */
 .login-screen{height:100%;display:flex;flex-direction:column;background:var(--brand);position:relative;overflow:hidden}
 .login-screen::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.16);left:-110px;top:-90px}
@@ -619,6 +606,83 @@ table.tb .num{font-variant-numeric:tabular-nums}
 .guide-item h5{font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:6px}
 .guide-item p{font-size:11px;color:var(--sub);line-height:1.6;margin-top:4px}
 
+/* ---------- rich text ---------- */
+.rt-box{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.rt-toolbar{display:flex;align-items:center;gap:3px;padding:6px 8px;border-bottom:1px solid var(--line);background:#FBF8F5;flex-wrap:wrap}
+.rt-btn{
+  min-width:26px;height:26px;padding:0 7px;border-radius:6px;border:1px solid transparent;
+  background:transparent;font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center
+}
+.rt-btn:hover{background:#fff;border-color:var(--line)}
+.rt-sep{width:1px;height:16px;background:var(--line);margin:0 4px}
+.rt-editor{
+  min-height:150px;max-height:260px;overflow:auto;padding:10px 12px;font-size:12.5px;
+  line-height:1.8;color:var(--ink-2);outline:none
+}
+.rt-editor:empty::before{content:attr(data-placeholder);color:#B9BFC8;pointer-events:none}
+.rt-editor h3{font-size:15px;color:var(--ink);margin:4px 0 6px}
+.rt-editor p{margin:0 0 6px}
+.rt-editor img{max-width:100%;border-radius:8px;margin:6px 0}
+.rt-editor ul{margin:4px 0 6px 18px}
+.rich-view{font-size:11.5px;line-height:1.85;color:var(--ink-2)}
+.rich-view p{margin:0 0 8px}
+.rich-view h3{font-size:14px;color:var(--ink);margin:2px 0 8px}
+.rich-view img{max-width:100%;border-radius:8px;margin:6px 0}
+.rich-view ul{margin:4px 0 8px 18px}
+
+/* ---------- flow map ---------- */
+.flow-wrap{
+  width:100%;max-width:1180px;height:100%;max-height:calc(100vh - 110px);overflow:auto;
+  background:#fff;border-radius:16px;border:1px solid var(--line);padding:26px 28px 22px;
+  box-shadow:0 24px 60px rgba(45,32,28,.12)
+}
+.flow-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.flow-head h2{font-size:18px;font-weight:700;letter-spacing:.3px}
+.flow-head p{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+.flow-tip{
+  flex:none;font-size:11px;color:var(--brand);background:var(--brand-l);
+  padding:5px 10px;border-radius:7px;border:1px solid #EBD5DA;white-space:nowrap;margin-top:2px
+}
+.flow-grid{
+  display:grid;grid-template-columns:64px repeat(7,minmax(126px,1fr));
+  gap:8px 10px;margin-top:20px;min-width:1000px
+}
+.fcol{
+  display:flex;align-items:center;gap:6px;padding:6px 9px;background:#F7F2EE;border-radius:7px;
+  font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:.3px
+}
+.fcol i{
+  font-style:normal;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:9.5px;color:var(--ink-2);font-weight:600;flex:none
+}
+.lane-name{
+  display:flex;align-items:center;justify-content:center;border-radius:9px;
+  color:#fff;font-size:12.5px;font-weight:600;letter-spacing:1px;min-height:56px
+}
+.lane-name.merchant{background:var(--brand)}
+.lane-name.processor{background:var(--green)}
+.lane-name.admin{background:var(--blue)}
+.fcell{display:flex;align-items:stretch;min-height:56px}
+.fnode{
+  flex:1;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+  font-size:11.5px;color:var(--ink-2);line-height:1.5
+}
+.fnode b{color:var(--ink);font-weight:600}
+.fnode small{display:block;font-size:10px;color:var(--sub);margin-top:3px;line-height:1.55}
+.fnode.m{border-top:3px solid var(--brand)}
+.fnode.p{border-top:3px solid var(--green)}
+.fnode.a{border-top:3px solid var(--blue)}
+.faux{
+  flex:1;border:1px dashed #DCCFC7;border-radius:9px;background:#FDFBF9;
+  font-size:10.5px;color:var(--sub);display:flex;align-items:center;justify-content:center;
+  text-align:center;line-height:1.6;padding:6px
+}
+.flow-notes{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.flow-notes h3{font-size:12.5px;font-weight:600;letter-spacing:.6px;margin-bottom:8px}
+.flow-notes ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.flow-notes li{font-size:11.5px;color:var(--sub);line-height:1.6;padding-left:12px;position:relative}
+.flow-notes li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--brand-2)}
+
 /* responsive */
 @media (max-width:1260px){
   .sidepanel{display:none}
@@ -644,6 +708,7 @@ table.tb .num{font-variant-numeric:tabular-nums}
       <button data-act="viewTab" data-v="mp1" class="on">微信小程序（已注册）</button>
       <button data-act="viewTab" data-v="mp2">微信小程序（未注册）</button>
       <button data-act="viewTab" data-v="admin">PC 管理后台</button>
+      <button data-act="viewTab" data-v="flow">核心流程</button>
     </div>
     <div class="top-actions">
       <button class="tbtn" data-act="demoGuide">
@@ -671,7 +736,6 @@ table.tb .num{font-variant-numeric:tabular-nums}
           <div id="mpNav"></div>
           <div class="mp-body" id="mpBody"></div>
           <div id="mpTab"></div>
-          <div id="subBanner"></div>
           <div id="mpLayer"></div>
           <div id="toastWrap"></div>
         </div>
@@ -701,6 +765,66 @@ table.tb .num{font-variant-numeric:tabular-nums}
       </div>
       <div id="admLayer"></div>
       <div id="admToast"></div>
+    </section>
+
+    <section class="pane hidden" id="flowStage">
+      <div class="flow-wrap">
+        <div class="flow-head">
+          <div>
+            <h2>系统核心流程</h2>
+            <p>列按时间顺序推进；↓/↑ 指向下一步处理方，同一列上下节点为跨角色交接。</p>
+          </div>
+          <div class="flow-tip">平台不经手议价、交付与款项</div>
+        </div>
+        <div class="flow-grid">
+          <div></div>
+          <div class="fcol"><i>1</i>注册</div>
+          <div class="fcol"><i>2</i>资质审核</div>
+          <div class="fcol"><i>3</i>发布 / 浏览</div>
+          <div class="fcol"><i>4</i>接单意向</div>
+          <div class="fcol"><i>5</i>对接</div>
+          <div class="fcol"><i>6</i>完工 / 加工</div>
+          <div class="fcol"><i>7</i>评价</div>
+
+          <div class="lane-name merchant">商户</div>
+          <div class="fcell"><div class="fnode m"><b>注册提交资质</b><small>企业资料、营业执照</small></div></div>
+          <div class="fcell"><div class="faux">↓ 等待审核</div></div>
+          <div class="fcell"><div class="fnode m"><b>发布加工单</b><small>类目、数量、工费、有效期</small></div></div>
+          <div class="fcell"><div class="fnode m"><b>查看接单意向</b><small>说明、图片、联系方式</small></div></div>
+          <div class="fcell"><div class="fnode m"><b>同意对接 / 拒绝</b><small>仅同意一名加工者<br>↓ 加工者收到结果</small></div></div>
+          <div class="fcell"><div class="fnode m"><b>完工登记</b><small>实际金额、完成日期<br>↑ 加工者已完成线下加工</small></div></div>
+          <div class="fcell"><div class="fnode m"><b>评价加工者</b><small>三维星级<br>双方完成或 7 天后公开</small></div></div>
+
+          <div class="lane-name processor">加工者</div>
+          <div class="fcell"><div class="fnode p"><b>注册提交资质</b><small>身份证、加工点材料</small></div></div>
+          <div class="fcell"><div class="faux">↓ 等待审核</div></div>
+          <div class="fcell"><div class="fnode p"><b>浏览需求广场 / 推荐单</b><small>按类目匹配</small></div></div>
+          <div class="fcell"><div class="fnode p"><b>提交接单意向</b><small>接单说明、图片<br>↑ 提交后由商户处理</small></div></div>
+          <div class="fcell"><div class="fnode p"><b>对接成功 · 线下加工</b><small>双方联系方式互看</small></div></div>
+          <div class="fcell"><div class="faux">线下完成加工<br>↑ 由商户登记完工</div></div>
+          <div class="fcell"><div class="fnode p"><b>评价商户</b><small>完工后 7 天内</small></div></div>
+
+          <div class="lane-name admin">管理员</div>
+          <div class="fcell"></div>
+          <div class="fcell"><div class="fnode a"><b>审核用户资质</b><small>↑ 通过后双方进入下一阶段</small></div></div>
+          <div class="fcell"><div class="fnode a"><b>人工推荐加工单</b><small>推荐给适配加工者</small></div></div>
+          <div class="fcell"></div>
+          <div class="fcell"><div class="fnode a"><b>取消对接审核</b><small>通过后恢复展示中</small></div></div>
+          <div class="fcell"><div class="fnode a"><b>下架 / 恢复 / 重新发布 · 完工台账</b></div></div>
+          <div class="fcell"><div class="fnode a"><b>评价屏蔽 · 统计导出</b></div></div>
+        </div>
+        <div class="flow-notes">
+          <h3>关键交互</h3>
+          <ul>
+            <li>商户、加工者提交资质后由管理员审核，通过后才能发布加工单或提交接单意向。</li>
+            <li>加工者提交意向，商户同意其中一名；其余待响应意向自动关闭。</li>
+            <li>对接成功后双方联系方式互看，线下自行洽谈加工，平台不介入交易与交付。</li>
+            <li>商户完工登记后，双方分别在 7 天内互评；双方完成或期满后同时公开。</li>
+            <li>商户发起取消对接需管理员审核，通过后加工单恢复展示中。</li>
+            <li>已过期加工单只能重新发布（新建一笔），已下架仅管理员恢复原单。</li>
+          </ul>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -775,6 +899,12 @@ function svgOf(name){
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 商会图文内容：富文本 HTML 直接渲染；旧纯文本按段落转义展示 */
+function richHtml(content){
+  if(!content) return '';
+  if(/<[a-z][\s\S]*>/i.test(content)) return content;
+  return content.split('\n\n').filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('');
+}
 const pad = n => String(n).padStart(2,'0');
 function fmtDT(d){ if(!d) return '—'; const t=new Date(d); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`; }
 function fmtD(d){ if(!d) return '—'; const t=new Date(d); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; }
@@ -1081,30 +1211,16 @@ function log(businessType, businessId, action, before, after, operatorId, operat
 }
 function logsOf(type, id){ return DB.logs.filter(l=>l.businessType===type && l.businessId===id); }
 
-/* ---------- subscribe message simulation ---------- */
-let subTimer=null;
+/* ---------- subscribe message simulation ----------
+   真实微信订阅消息投递到微信「服务通知」，不会渲染进小程序页面；
+   这里只记录发送日志，供“订阅消息记录”页查看。 */
 function subMsg(toRole, title, content){
   const a = ((DB.subAuth||{})[toRole]);
   const send = !!(a && (a.always || a.quota>0));
   if(send && !a.always) a.quota--;
   DB.subMessages.unshift({id:uid('sm'), toRole, title, content, at:new Date().toISOString(), status: send?'sent':'not_authorized'});
   if(DB.subMessages.length>60) DB.subMessages.length=60;
-  if(!send) return false;
-  const el = $('#subBanner');
-  if(!el) return true;
-  el.innerHTML = `<div class="sub-banner" id="subB">
-    <div class="si">${svgOf('wechat')}</div>
-    <div style="flex:1;min-width:0">
-      <div class="tt">服务通知 <span>微信订阅消息 · 刚刚</span></div>
-      <div class="dd"><b>${esc(title)}</b><br>${esc(content)}</div>
-    </div>
-    <button class="cl" data-act="closeSub">✕</button>
-  </div>`;
-  const b = $('#subB');
-  requestAnimationFrame(()=>b.classList.add('show'));
-  clearTimeout(subTimer);
-  subTimer = setTimeout(()=>{ b.classList.remove('show'); }, 5200);
-  return true;
+  return send;
 }
 
 /* ---------- 订阅消息授权模拟（对应微信 wx.requestSubscribeMessage） ---------- */
@@ -1850,8 +1966,8 @@ V.home = function(){
     <div class="hero-body">
       <div class="quick4">
         <a data-act="go" data-r="publish"><div class="qi">${svgOf('plus')}</div><span class="lb">发布加工单</span></a>
-        <a data-act="go" data-r="column"><div class="qi">${svgOf('guide')}</div><span class="lb">巾帼共富专栏</span></a>
         <a data-act="go" data-r="intentsAll"><div class="qi">${svgOf('bell')}</div>${pending.length?`<span class="dot">${pending.length}</span>`:''}<span class="lb">接单意向</span></a>
+        <a data-act="go" data-r="column"><div class="qi">${svgOf('guide')}</div><span class="lb">巾帼共富专栏</span></a>
         <a data-act="go" data-r="associations"><div class="qi">${svgOf('store')}</div><span class="lb">行业商会</span></a>
       </div>
     </div>
@@ -1875,7 +1991,7 @@ V.home = function(){
 
 function intentMini(i){
   const p=getP(i.processorId), o=getO(i.orderId);
-  return `<div class="intent-item" data-act="openOrder" data-id="${o.id}">
+  return `<div class="intent-item" data-act="openIntent" data-id="${i.id}">
     <div class="avatar ${p.officialCertified?'':'g'}">${esc(p.realName.slice(0,1))}</div>
     <div style="flex:1;min-width:0">
       <div class="nm">${esc(p.realName)} ${p.officialCertified?'<span class="bdg gold" style="height:17px">官方认证</span>':''}</div>
@@ -1917,7 +2033,7 @@ V.intentsAll = function(){
     <div class="banner info" style="margin-bottom:4px">${svgOf('bell')}<div>共 ${list.length} 条 · 待响应 <b>${pend.length}</b></div></div>
     ${list.length? list.map(i=>{
       const p=getP(i.processorId), o=getO(i.orderId);
-      return `<div class="order-card" data-act="openOrder" data-id="${o.id}">
+      return `<div class="order-card" data-act="openIntent" data-id="${i.id}">
         <div class="oc-h"><div class="oc-t" style="font-size:13.5px;color:var(--ink-2)">${esc(o.title)}</div>${bdg(INTENT_MAP,i.status)}</div>
         <div style="display:flex;gap:10px;align-items:center;margin-top:11px">
           <div class="avatar ${p.officialCertified?'':'g'}" style="width:36px;height:36px;font-size:13px">${esc(p.realName.slice(0,1))}</div>
@@ -1998,7 +2114,7 @@ V.orderDetail = function(params){
 </h4>
       ${intents.length? intents.map(i=>{
         const p=getP(i.processorId);
-        return `<div class="intent-item" style="cursor:pointer" data-act="openProcessor" data-id="${i.id}" data-o="${o.id}">
+        return `<div class="intent-item" style="cursor:pointer" data-act="openIntent" data-id="${i.id}">
           <div class="avatar ${p.officialCertified?'':'g'}">${esc(p.realName.slice(0,1))}</div>
           <div style="flex:1;min-width:0">
             <div class="nm">${esc(p.realName)} ${p.officialCertified?'<span class="bdg gold" style="height:17px">官方认证</span>':''}</div>
@@ -2073,10 +2189,8 @@ V.orderDetail = function(params){
 
 /* 加工者详情（商户从接单意向进入） */
 V.processorDetail = function(params){
-  const it=DB.intents.find(i=>i.id===params.id); if(!it) return emptyBox('加工者不存在','');
-  const o=getO(it.orderId), p=getP(it.processorId);
+  const p=getP(params.id); if(!p) return emptyBox('加工者不存在','');
   const cats=(p.categoryIds||[]).map(catName).join(' / ');
-  const canAct = it.status==='pending' && o.status==='published';
   return `<div class="mp">
     <div class="detail-hero grn">
       <div class="st">${p.officialCertified?'<span class="bdg gold">官方认证</span>':'<span class="bdg line" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)">未认证</span>'}
@@ -2097,17 +2211,8 @@ V.processorDetail = function(params){
         ${p.sitePhotos.map(src=>`<img src="${src}" style="width:100%;height:96px;object-fit:cover;border-radius:8px">`).join('')}
       </div></div>`:''}
     ${reviewBlock(p.id)}
-    <div class="block-card"><h4>接单意向 <span class="cnt">${bdg(INTENT_MAP,it.status)}</span></h4>
-      <div class="il"><div class="k">加工单</div><div class="v">${esc(o.title)}</div></div>
-      <div class="il"><div class="k">提交时间</div><div class="v mono">${fmtDT(it.submittedAt)}</div></div>
-      ${it.note?`<div class="il"><div class="k">接单说明</div><div class="v">${esc(it.note)}</div></div>`:''}
-      ${(it.images||[]).length?`<div style="padding:10px 0 12px"><div style="font-size:11px;color:var(--sub);margin-bottom:8px">接单图片（${it.images.length}/6）</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${it.images.map(s=>`<img src="${s}" style="width:100%;height:88px;object-fit:cover;border-radius:8px">`).join('')}</div></div>`:''}
-      ${it.status!=='pending'&&(it.statusReason||it.rejectReason)?`<div class="il"><div class="k">状态说明</div><div class="v">${esc(it.statusReason||'')}${it.rejectReason?`（${esc(it.rejectReason)}）`:''}</div></div>`:''}
-    </div>
-    <div class="cta-bar">
-      ${canAct?`<button class="btn" data-act="reject" data-id="${it.id}" data-o="${o.id}">拒绝</button>
-        <button class="btn pri" data-act="agree" data-id="${it.id}" data-o="${o.id}">同意对接</button>`
-      :`<button class="btn pri block" data-act="go" data-r="orderDetail" data-id="${o.id}">返回加工单</button>`}
+    <div style="padding:10px 14px 18px">
+      <button class="btn block" data-act="back">返回</button>
     </div>
   </div>`;
 };
@@ -2475,7 +2580,8 @@ V.profileEdit = function(){
     </div>
     <div class="formgrp">
       <div class="fg-title">${svgOf('tag')} 擅长加工类目</div>
-      <div style="padding:12px 15px"><div class="chips">${DB.categories.filter(c=>c.enabled).map(c=>`<button class="chip ${cats.includes(c.id)?'on':''}" data-act="pickPCat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>
+      <div style="padding:12px 15px 4px"><div class="chips">${DB.categories.filter(c=>c.enabled).map(c=>`<button class="chip ${cats.includes(c.id)?'on':''}" data-act="pickPCat" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div></div>
+      <div style="font-size:11px;color:var(--sub);padding:4px 15px 12px;line-height:1.6">系统将根据类目匹配加工单，请准确选择</div>
     </div>
     <div class="formgrp">
       <div class="fg-title">${svgOf('doc')} 从业经验</div>
@@ -2633,7 +2739,7 @@ V.associationDetail = function(params){
     </div>
     <div class="block-card" style="margin-top:12px">
       <h4>商会介绍</h4>
-      ${a.richContent.split('\n\n').filter(Boolean).map(p=>`<div class="para">${esc(p)}</div>`).join('')}
+      <div class="rich-view">${richHtml(a.richContent)}</div>
     </div>
     <div class="block-card">
       <h4>联系方式</h4>
@@ -2835,44 +2941,47 @@ V.myIntents = function(params){
 V.intentDetail = function(params){
   const it=DB.intents.find(i=>i.id===params.id);
   if(!it) return emptyBox('意向不存在','');
-  const p=curProcessor();
-  if(!p || it.processorId!==p.id) return emptyBox('无权查看','');
-  const o=getO(it.orderId), m=o?getM(o.merchantId):null;
+  const o=getO(it.orderId);
   if(!o) return emptyBox('加工单不存在','');
+  const role=curRole();
+  const p=getP(it.processorId);
+  if(role==='processor'){
+    const me=curProcessor();
+    if(!me || it.processorId!==me.id) return emptyBox('无权查看','');
+  }else{
+    const me=curMerchant();
+    if(!me || o.merchantId!==me.id) return emptyBox('无权查看','');
+  }
+  const isMerchant = role==='merchant';
+  const canAct = isMerchant && it.status==='pending' && o.status==='published';
   return `<div class="mp">
     <div class="detail-hero">
       <div class="st">${bdg(INTENT_MAP,it.status)}<span style="font-size:11px;color:var(--sub)">接单意向</span></div>
-      <h2 style="font-size:16px">${esc(o.title)}</h2>
+      <h2 style="font-size:16px;cursor:pointer;display:flex;align-items:center;gap:4px" data-act="openOrder" data-id="${o.id}">
+        ${esc(o.title)}<span class="svg" style="width:14px;height:14px;color:#B0A9A2;flex:none">${svgOf('chev')}</span>
+      </h2>
       <div class="no">意向编号 ${esc(it.id)} · 提交 ${fmtDT(it.submittedAt)}</div>
     </div>
 
-    <div class="sec" style="padding-top:16px"><h3>对应加工单</h3></div>
-    <div class="order-card" data-act="openOrder" data-id="${o.id}" style="margin-top:0">
-      <div class="oc-h">
-        <div class="oc-t">${esc(o.title)}</div>
-        ${bdg(STATUS_MAP,o.status)}
+    ${isMerchant && p?`<div class="block-card" style="cursor:pointer" data-act="openProcessor" data-id="${p.id}">
+      <h4>加工者信息 <span class="cnt" style="color:var(--brand);display:inline-flex;align-items:center;gap:2px">查看完整资料${svgOf('chev')}</span></h4>
+      <div style="display:flex;gap:11px;align-items:center;padding-bottom:6px">
+        <div class="avatar ${p.officialCertified?'':'g'}">${esc(p.realName.slice(0,1))}</div>
+        <div style="min-width:0">
+          <div style="font-size:14px;font-weight:650;display:flex;align-items:center;gap:6px">${esc(p.realName)}${p.officialCertified?'<span class="bdg gold" style="height:18px">官方认证</span>':''}</div>
+          <div style="font-size:11.5px;color:var(--sub);margin-top:3px">${p.type==='broker'?`经纪人 · 可组织 ${p.canOrganizeCount||'—'} 人`:'普通加工者'} · ${esc(p.city)}${esc(p.county)}</div>
+        </div>
       </div>
-      <div class="oc-meta">
-        <span>类目 <b>${esc(o.categoryName)}</b></span>
-        <span>数量 <b>${money(o.quantity)}${esc(o.quantityUnit)}</b></span>
-        <span>商户 <b>${esc(m?m.enterpriseName:'—')}</b></span>
-      </div>
-      <div class="oc-fee">${feeText(o)}
-        <span style="margin-left:auto;font-size:11px;color:var(--sub)">截止 ${fmtShort(o.expireAt)}</span>
-      </div>
-      <div class="oc-foot"><span class="no">${esc(o.orderNo)}</span><span class="go">查看加工单详情${svgOf('chev')}</span></div>
-    </div>
+      <div class="il"><div class="k">联系电话</div><div class="v mono">${esc(p.phone)}</div></div>
+      <div class="il"><div class="k">从业经验</div><div class="v">${esc((p.experience||'').slice(0,80))}${(p.experience||'').length>80?'…':''}</div></div>
+    </div>`:''}
 
-    <div class="sec"><h3>接单意向信息</h3></div>
+    ${(it.statusReason||it.rejectReason||it.handledAt)?`<div class="sec"><h3>接单意向信息</h3></div>
     <div class="info-list" style="margin-top:0">
-      <div class="il"><div class="k">意向状态</div><div class="v">${bdg(INTENT_MAP,it.status)}</div></div>
       ${it.statusReason?`<div class="il"><div class="k">状态原因</div><div class="v">${esc(it.statusReason)}</div></div>`:''}
       ${it.rejectReason?`<div class="il"><div class="k">拒绝原因</div><div class="v">${esc(it.rejectReason)}</div></div>`:''}
-      <div class="il"><div class="k">提交时间</div><div class="v mono">${fmtDT(it.submittedAt)}</div></div>
       ${it.handledAt?`<div class="il"><div class="k">处理时间</div><div class="v mono">${fmtDT(it.handledAt)}</div></div>`:''}
-      <div class="il"><div class="k">期望交期</div><div class="v mono">${fmtD(o.expectedDeadline)}</div></div>
-      <div class="il"><div class="k">有效截止</div><div class="v mono">${fmtDT(o.expireAt)}</div></div>
-    </div>
+    </div>`:''}
 
     <div class="block-card"><h4>接单说明</h4>
       <div class="para">${it.note?esc(it.note):'未填写'}</div>
@@ -2881,7 +2990,11 @@ V.intentDetail = function(params){
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px">${it.images.map(s=>`<img src="${s}" style="width:100%;height:88px;object-fit:cover;border-radius:8px">`).join('')}</div>
     </div>`:''}
 
-    <div style="padding:4px 14px 18px">
+    ${canAct?`<div class="mp-actions" style="padding:8px 14px 0">
+      <button class="btn" style="flex:1" data-act="reject" data-id="${it.id}" data-o="${o.id}">拒绝</button>
+      <button class="btn pri" style="flex:1" data-act="agree" data-id="${it.id}" data-o="${o.id}">同意对接</button>
+    </div>`:''}
+    <div style="padding:10px 14px 18px">
       <button class="btn block" data-act="openOrder" data-id="${o.id}">查看加工单详情</button>
     </div>
   </div>`;
@@ -2892,6 +3005,7 @@ function processorOrderDetail(o){
   const p=curProcessor();
   if(!p) return noProfile('processor');
   const mine=intentOf(o.id,p.id);
+  const histInt = !mine ? DB.intents.find(i=>i.orderId===o.id && i.processorId===p.id) : null;
   const m=getM(o.merchantId);
   const st=STATUS_MAP[o.status];
   const isReco=DB.recommendations.some(r=>r.orderId===o.id&&r.processorId===p.id);
@@ -2904,9 +3018,11 @@ function processorOrderDetail(o){
         <div class="qty">加工数量<b>${money(o.quantity)} ${esc(o.quantityUnit)}</b></div>
       </div>
     </div>
-    ${mine?`<div class="banner ${mine.status==='pending'?'info':mine.status==='rejected'?'err':mine.status==='matched'?'ok':'warn'}">
-      ${svgOf(mine.status==='pending'?'clock':'check')}<div>您的接单意向：<b>${INTENT_MAP[mine.status].cn}</b>${mine.statusReason?` · ${esc(mine.statusReason)}`:''}${mine.rejectReason?` · 拒绝原因：${esc(mine.rejectReason)}`:''}<br><span style="opacity:.8">提交时间 ${fmtDT(mine.submittedAt)}</span></div></div>`:''}
-    ${!mine && o.status!=='published'?`<div class="banner warn">${svgOf('warn')}<div>该加工单当前状态为“${st.cn}”，不再接受新的接单意向。</div></div>`:''}
+    ${mine?`<div class="banner ${mine.status==='pending'?'info':mine.status==='matched'?'ok':'warn'}" data-act="openIntent" data-id="${mine.id}">
+      ${svgOf(mine.status==='pending'?'clock':'check')}<div style="flex:1">您的接单意向：<b>${INTENT_MAP[mine.status].cn}</b>${mine.statusReason?` · ${esc(mine.statusReason)}`:''}${mine.rejectReason?` · 拒绝原因：${esc(mine.rejectReason)}`:''}<br><span style="opacity:.8">提交时间 ${fmtDT(mine.submittedAt)} · 点击查看意向详情</span></div>${svgOf('chev')}</div>`:''}
+    ${!mine && histInt?`<div class="banner ${histInt.status==='rejected'?'err':'warn'}" data-act="openIntent" data-id="${histInt.id}">
+      ${svgOf('warn')}<div style="flex:1">您的接单意向：<b>${INTENT_MAP[histInt.status].cn}</b>${histInt.statusReason?` · ${esc(histInt.statusReason)}`:''}${histInt.rejectReason?` · 拒绝原因：${esc(histInt.rejectReason)}`:''}<br><span style="opacity:.8">点击查看意向详情</span></div>${svgOf('chev')}</div>`:''}
+    ${!mine && !histInt && o.status!=='published'?`<div class="banner warn">${svgOf('warn')}<div>该加工单当前状态为“${st.cn}”，不再接受新的接单意向。</div></div>`:''}
 
     <div class="info-list">
       <div class="il"><div class="k">有效截止</div><div class="v mono">${fmtDT(o.expireAt)}</div></div>
@@ -3522,8 +3638,8 @@ function openOrderDrawer(id){
     </div>
     <div class="dsec">
       <h5>接单意向（${intents.length}）</h5>
-      ${intents.length?`<table class="tb" style="font-size:11.5px"><thead><tr><th>加工者</th><th>提交时间</th><th>状态</th><th>备注</th></tr></thead><tbody>
-        ${intents.map(i=>{const p=getP(i.processorId);return `<tr><td>${esc(p?p.realName:'')}${p&&p.officialCertified?' <span class="bdg gold" style="height:16px">认证</span>':''}</td><td>${fmtDT(i.submittedAt).slice(5,16)}</td><td>${admBadge('intent',i.status)}</td><td style="font-size:10.5px;color:var(--sub)">${esc(i.statusReason||i.rejectReason||'—')}</td></tr>`;}).join('')}
+      ${intents.length?`<table class="tb" style="font-size:11.5px"><thead><tr><th>加工者</th><th>提交时间</th><th>状态</th><th>接单说明</th><th style="text-align:right">操作</th></tr></thead><tbody>
+        ${intents.map(i=>{const p=getP(i.processorId);return `<tr><td>${esc(p?p.realName:'')}${p&&p.officialCertified?' <span class="bdg gold" style="height:16px">认证</span>':''}</td><td>${fmtDT(i.submittedAt).slice(5,16)}</td><td>${admBadge('intent',i.status)}</td><td style="font-size:10.5px;color:var(--sub);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.note||'—')}${(i.images||[]).length?` <span style="color:var(--brand)">图${i.images.length}</span>`:''}</td><td><div style="text-align:right"><a class="tlink" data-act="admIntentDetail" data-id="${i.id}">查看</a></div></td></tr>`;}).join('')}
       </tbody></table>`:'<div style="font-size:12px;color:var(--sub)">暂无接单意向</div>'}
     </div>
     <div class="dsec">
@@ -3607,7 +3723,6 @@ ACT.openMatch = el=>go('matchDetail',{id:el.dataset.id});
 ACT.openIntent = el=>go('intentDetail',{id:el.dataset.id});
 ACT.closeSheet = ()=>{ closeSheet(); };
 ACT.sheetBg = el=>{ if(el.classList.contains('overlay')) closeSheet(); };
-ACT.closeSub = ()=>{ const b=$('#subB'); if(b) b.classList.remove('show'); };
 ACT.subAuthSheet = ()=>{ openSubAuthSheet(curRole(), ()=>renderMP()); };
 ACT.subAuthAllow = ()=>{
   const always=($('#subAuthAlways')||{}).checked;
@@ -3632,6 +3747,7 @@ ACT.wxLogin = ()=>{ MP.route='roleSelect'; MP.stack=[]; renderMP(); };
 ACT.viewTab = el=>{
   const v=el.dataset.v;
   if(v==='admin'){ setMode('admin'); return; }
+  if(v==='flow'){ setMode('flow'); return; }
   DB.currentUserId = v==='mp1' ? 'u1' : 'u2'; saveDB();
   MP.stack=[]; MP.route='login'; MP.params={};
   setMode('mp');
@@ -4148,6 +4264,32 @@ ACT.admCatDelDo = el=>{
   saveDB(); admClose(); renderAdmin(); renderMP(); atoast('类目已删除');
 };
 ACT.admOrderDetail = el=>{ openOrderDrawer(el.dataset.id); };
+ACT.admIntentDetail = el=>{
+  const it=DB.intents.find(x=>x.id===el.dataset.id); if(!it) return;
+  const p=getP(it.processorId), o=getO(it.orderId);
+  const body=`
+    <div class="dsec">
+      <h5>加工者信息</h5>
+      <div class="dkv"><div class="k">姓名 / 类型</div><div class="v">${esc(p?p.realName:'—')} ${p&&p.officialCertified?'<span class="bdg gold">官方认证</span>':''} · ${p&&p.type==='broker'?'经纪人':'普通加工者'}</div></div>
+      <div class="dkv"><div class="k">联系电话</div><div class="v">${esc(p?p.phone:'—')}</div></div>
+      <div class="dkv"><div class="k">所在地区</div><div class="v">${esc(p?p.province:'')} ${esc(p?p.city:'')} ${esc(p?p.county:'')}</div></div>
+    </div>
+    <div class="dsec">
+      <h5>意向信息</h5>
+      <div class="dkv"><div class="k">对应加工单</div><div class="v">${esc(o?o.title:'—')}（${esc(o?o.orderNo:'')}）</div></div>
+      <div class="dkv"><div class="k">意向状态</div><div class="v">${admBadge('intent',it.status)}</div></div>
+      <div class="dkv"><div class="k">提交时间</div><div class="v">${fmtDT(it.submittedAt)}</div></div>
+      <div class="dkv"><div class="k">处理时间</div><div class="v">${it.handledAt?fmtDT(it.handledAt):'—'}</div></div>
+      ${it.statusReason?`<div class="dkv"><div class="k">状态原因</div><div class="v">${esc(it.statusReason)}</div></div>`:''}
+      ${it.rejectReason?`<div class="dkv"><div class="k">拒绝原因</div><div class="v">${esc(it.rejectReason)}</div></div>`:''}
+    </div>
+    <div class="dsec" style="margin-bottom:0">
+      <h5>接单说明与图片</h5>
+      <div style="font-size:12.5px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap">${it.note?esc(it.note):'未填写接单说明'}</div>
+      ${(it.images||[]).length?`<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${it.images.map(s=>`<img src="${s}" style="width:96px;height:76px;object-fit:cover;border-radius:6px">`).join('')}</div>`:'<div style="margin-top:8px;font-size:11.5px;color:var(--sub)">未上传接单图片</div>'}
+    </div>`;
+  admModal('接单意向详情', body, `<button class="btn" data-act="admClose">关闭</button>`, 560);
+};
 ACT.admOffShelf = el=>{
   const o=getO(el.dataset.id);
   admModal('下架加工单', `<div style="font-size:12.5px;margin-bottom:10px">下架「<b>${esc(o.title)}</b>」后将不再公开展示，所有待响应意向自动关闭。</div>
@@ -4269,6 +4411,7 @@ ACT.admUnmask = el=>{
 };
 ACT.admAssocEdit = el=>{
   const a=el.dataset.id?DB.associations.find(x=>x.id===el.dataset.id):null;
+  const initHtml = a ? richHtml(a.richContent) : '';
   admModal(a?'编辑商会':'新增商会', `
     <div class="dkv"><div class="k">商会名称</div><div class="v"><input id="asName" class="inp" style="width:100%" value="${esc(a?a.name:'')}"></div></div>
     <div class="dkv"><div class="k">简介摘要</div><div class="v"><textarea id="asSummary" style="width:100%;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px">${esc(a?a.summary:'')}</textarea></div></div>
@@ -4276,17 +4419,50 @@ ACT.admAssocEdit = el=>{
     <div class="dkv"><div class="k">联系电话</div><div class="v"><input id="asPhone" class="inp" value="${esc(a?a.contactPhone:'')}"></div></div>
     <div class="dkv"><div class="k">排序</div><div class="v"><input id="asSort" class="inp" type="number" style="width:90px" value="${a?a.sort:DB.associations.length+1}"></div></div>
     <div class="dkv"><div class="k">启用 / 上架</div><div class="v"><label><input type="checkbox" id="asEnabled" ${!a||a.enabled?'checked':''}> 启用</label>&nbsp;&nbsp;<label><input type="checkbox" id="asOnline" ${!a||a.publishStatus==='online'?'checked':''}> 上架</label></div></div>
-    <div class="dkv"><div class="k">图文内容</div><div class="v"><textarea id="asContent" style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px">${esc(a?a.richContent:'')}</textarea></div></div>`,
-    `<button class="btn" data-act="admClose">取消</button><button class="btn pri" data-act="admAssocSave" data-id="${a?a.id:''}">保存</button>`, 560);
+    <div class="dkv" style="align-items:flex-start"><div class="k">图文内容</div><div class="v" style="min-width:0">
+      <div class="rt-box">
+        <div class="rt-toolbar">
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="bold" title="加粗"><b>B</b></button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="italic" title="斜体"><i>I</i></button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="underline" title="下划线"><u>U</u></button>
+          <span class="rt-sep"></span>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtBlock" data-tag="h3" title="标题">标题</button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtBlock" data-tag="p" title="正文">正文</button>
+          <span class="rt-sep"></span>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="foreColor" data-val="#A6314A" title="品牌色文字" style="color:var(--brand)">A</button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="justifyLeft" title="左对齐">左</button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="justifyCenter" title="居中">中</button>
+          <span class="rt-sep"></span>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="insertUnorderedList" title="无序列表">列表</button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtImage" title="插入图片">插图</button>
+          <button type="button" class="rt-btn" onmousedown="event.preventDefault()" data-act="rtCmd" data-cmd="removeFormat" title="清除格式">清除</button>
+        </div>
+        <div class="rt-editor" id="asContent" contenteditable="true" data-placeholder="输入图文介绍，支持加粗、标题、颜色、对齐、列表与插图">${initHtml}</div>
+      </div>
+    </div></div>`,
+    `<button class="btn" data-act="admClose">取消</button><button class="btn pri" data-act="admAssocSave" data-id="${a?a.id:''}">保存</button>`, 600);
+};
+ACT.rtCmd = el=>{
+  document.execCommand(el.dataset.cmd, false, el.dataset.val||null);
+  const ed=$('#asContent'); if(ed) ed.focus();
+};
+ACT.rtBlock = el=>{
+  document.execCommand('formatBlock', false, el.dataset.tag);
+  const ed=$('#asContent'); if(ed) ed.focus();
+};
+ACT.rtImage = ()=>{
+  const ed=$('#asContent'); if(ed) ed.focus();
+  document.execCommand('insertHTML', false, `<img src="${IMG.assoc[1]}" style="max-width:100%;border-radius:8px;margin:6px 0">`);
 };
 ACT.admAssocSave = el=>{
   const name=($('#asName')||{}).value||'';
   if(!name.trim()) return atoast('请填写商会名称');
+  const contentEl=$('#asContent');
   const obj={
     name:name.trim(), summary:($('#asSummary')||{}).value, contactName:($('#asContact')||{}).value,
     contactPhone:($('#asPhone')||{}).value, sort:Number(($('#asSort')||{}).value)||0,
     enabled:($('#asEnabled')||{}).checked, publishStatus:($('#asOnline')||{}).checked?'online':'offline',
-    richContent:($('#asContent')||{}).value
+    richContent:contentEl ? contentEl.innerHTML.trim() : ''
   };
   const id=el.dataset.id;
   if(id){ Object.assign(DB.associations.find(x=>x.id===id), obj); }
@@ -4354,13 +4530,15 @@ CHG.pCounty = el=>{ syncForm(); FORM.data.pCounty=el.value; renderMP(); };
 function setMode(mode){
   $('#mpStage').classList.toggle('hidden', mode!=='mp');
   $('#adminStage').classList.toggle('hidden', mode!=='admin');
+  $('#flowStage').classList.toggle('hidden', mode!=='flow');
   syncViewTabs();
   if(mode==='admin') renderAdmin();
-  else renderMP();
+  else if(mode==='mp') renderMP();
 }
 function syncViewTabs(){
+  const flow = !$('#flowStage').classList.contains('hidden');
   const admin = !$('#adminStage').classList.contains('hidden');
-  const v = admin ? 'admin' : (DB.currentUserId==='u2'?'mp2':'mp1');
+  const v = flow ? 'flow' : admin ? 'admin' : (DB.currentUserId==='u2'?'mp2':'mp1');
   $$('#modeSwitch button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
 }
 function roleFor(r){
